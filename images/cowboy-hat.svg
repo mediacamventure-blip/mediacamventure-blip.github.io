@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 260" width="440" height="260" role="img" aria-labelledby="t">
+<title id="t">Cowboy hat illustration</title>
+<defs><linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A0703F"/><stop offset="1" stop-color="#6E4524"/></linearGradient>
+<linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A5A30"/><stop offset="1" stop-color="#5C3A1E"/></linearGradient></defs>
+<ellipse cx="220" cy="232" rx="170" ry="14" fill="rgba(0,0,0,0.18)"/>
+<path d="M20,170 C60,215 140,222 220,222 C300,222 380,215 420,170 C390,188 330,196 220,196 C110,196 50,188 20,170 Z" fill="url(#b)"/>
+<path d="M120,190 C112,130 120,70 150,48 C175,30 200,52 220,52 C240,52 265,30 290,48 C320,70 328,130 320,190 C290,200 150,200 120,190 Z" fill="url(#c)"/>
+<path d="M220,52 C214,80 214,110 220,130" fill="none" stroke="#5C3A1E" stroke-width="5" stroke-linecap="round"/>
+<path d="M122,168 C170,180 270,180 318,168 L320,190 C270,202 170,202 120,190 Z" fill="#2B1A0E"/>
+<circle cx="292" cy="182" r="9" fill="#D9A441" stroke="#8C6420" stroke-width="3"/>
+</svg>

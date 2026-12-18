@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8 Seconds | Frontier Days Bull Riding Game</title>
+<link rel="icon" type="image/svg+xml" href="assets/img/profile.svg">
+<meta name="description" content="A bull riding game built with HTML, CSS and JavaScript on a single page. Stay on for 8 seconds.">
+<style>
+  /* ---------- Page styles (everything for this app lives in this one file) ---------- */
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    color: #F7EFE2;
+    background-color: #24150B;
+    background-image: radial-gradient(circle at 50% 0%, #4A2C16 0%, #24150B 65%);
+    min-height: 100vh;
+  }
+  a { color: #F2B84B; }
+  header {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+    gap: 8px; padding: 12px 20px; background: #170D06; border-bottom: 3px solid #B5651D;
+  }
+  header h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 24px; letter-spacing: 1px; }
+  header h1 span { color: #F2B84B; }
+  header nav a { margin-left: 14px; font-weight: bold; text-decoration: none; }
+  header nav a:hover { text-decoration: underline; }
+  main { max-width: 960px; margin: 0 auto; padding: 16px; }
+
+  /* Scoreboard strip */
+  #board {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+    background: #170D06; border: 1px solid #5A3A20; border-radius: 10px; padding: 10px 14px; margin-bottom: 12px;
+    text-align: center;
+  }
+  #board div { font-size: 12px; color: #CBB79A; text-transform: uppercase; letter-spacing: 1px; }
+  #board b { display: block; font-size: 22px; color: #FFF; font-family: Georgia, serif; letter-spacing: 0; text-transform: none; }
+  #board #status { grid-column: 1 / -1; font-size: 14px; color: #E5D3B8; text-transform: none; letter-spacing: 0; min-height: 20px; }
+
+  #stage { position: relative; }
+  canvas {
+    display: block; width: 100%; height: auto; border-radius: 10px; border: 2px solid #5A3A20;
+    touch-action: none; cursor: ew-resize; background: #C9A26B;
+  }
+  #muteBtn {
+    position: absolute; top: 10px; right: 10px; z-index: 3; border: 0; border-radius: 6px;
+    padding: 6px 10px; font-size: 14px; background: rgba(23,13,6,.8); color: #fff; cursor: pointer;
+  }
+
+  .panel {
+    position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center;
+    background: rgba(23, 13, 6, 0.9); border-radius: 10px; padding: 16px;
+  }
+  .panel[hidden] { display: none; }
+  .panel-box { width: 100%; max-width: 620px; text-align: center; max-height: 100%; overflow: auto; }
+  .panel h2 { font-family: Georgia, serif; font-size: 30px; margin: 4px 0 8px; color: #F2B84B; }
+  .panel p { margin: 6px 0; color: #EADBC4; }
+  .bulls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0; }
+  .bull {
+    border: 2px solid #6B4426; background: #2E1B0E; color: #fff; padding: 10px 8px; border-radius: 10px;
+    cursor: pointer; font: inherit; text-align: center;
+  }
+  .bull[aria-pressed="true"] { border-color: #F2B84B; background: #3E2A12; }
+  .bull strong { display: block; font-family: Georgia, serif; font-size: 17px; margin-bottom: 4px; }
+  .bull small { color: #CBB79A; font-size: 12px; display: block; }
+  .rank { color: #F2B84B; letter-spacing: 2px; }
+  .big-btn {
+    font: inherit; font-size: 18px; font-weight: bold; padding: 12px 26px; border-radius: 10px; border: 0;
+    background: #F2B84B; color: #24150B; cursor: pointer; margin: 6px 4px 0;
+  }
+  .big-btn:hover { background: #FFD27A; }
+  .big-btn.secondary { background: #6B4426; color: #fff; }
+  .stats { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; margin-top: 12px; font-size: 13px; color: #CBB79A; }
+  .stats b { display: block; font-size: 20px; color: #fff; }
+  .scorecard { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px auto; max-width: 420px; }
+  .scorecard div { background: #3E2A12; border-radius: 8px; padding: 8px; font-size: 14px; }
+  .scorecard b { display: block; font-size: 22px; font-family: Georgia, serif; color: #fff; }
+
+  #howto { margin-top: 16px; background: #170D06; border: 1px solid #5A3A20; border-radius: 10px; padding: 14px 20px; font-size: 14px; color: #EADBC4; }
+  #howto h2 { font-family: Georgia, serif; font-size: 20px; margin: 0 0 6px; color: #fff; }
+  #howto li { margin-bottom: 4px; }
+  kbd { background: #3E2A12; border: 1px solid #6B4426; border-radius: 4px; padding: 1px 5px; font-size: 12px; }
+  footer { text-align: center; font-size: 13px; color: #CBB79A; padding: 16px; }
+  @media (max-width: 640px) {
+    header h1 { font-size: 20px; }
+    .bulls { grid-template-columns: 1fr; }
+    #board { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>8 <span>Seconds</span></h1>
+  <nav>
+    <a href="scratch.html">← Back to my scratch page</a>
+    <a href="index.html">Résumé</a>
+  </nav>
+</header>
+
+<main>
+  <div id="board" aria-live="polite">
+    <div>Time<b id="timeOut">0.00</b></div>
+    <div>Bull<b id="bullOut">–</b></div>
+    <div>Best score<b id="bestOut">–</b></div>
+    <div>Qualified rides<b id="qualOut">0</b></div>
+    <div id="status">Pick a bull to ride.</div>
+  </div>
+
+  <div id="stage">
+    <canvas id="game" width="900" height="520" aria-label="Bull riding game arena"></canvas>
+    <button id="muteBtn" type="button" aria-pressed="false">🔊 Sound on</button>
+
+    <div class="panel" id="menu">
+      <div class="panel-box">
+        <h2>Out of the chute at the Daddy of 'em All</h2>
+        <p>Stay on for 8 seconds. Watch the bull for its next move and shift your weight before it hits.</p>
+        <div class="bulls" id="bullChoices"></div>
+        <button class="big-btn" id="startBtn" type="button">Nod your head (start the ride)</button>
+        <div class="stats" id="menuStats"></div>
+      </div>
+    </div>
+
+    <div class="panel" id="result" hidden>
+      <div class="panel-box">
+        <h2 id="resultTitle">Qualified ride!</h2>
+        <p id="resultText"></p>
+        <div class="scorecard" id="scorecard"></div>
+        <button class="big-btn" id="againBtn" type="button">Ride again</button>
+        <button class="big-btn secondary" id="menuBtn" type="button">Pick another bull</button>
+        <div class="stats" id="resultStats"></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="howto">
+    <h2>How to ride</h2>
+    <ol>
+      <li><strong>Balance:</strong> move your mouse (or drag your finger) left and right to shift your weight. Keep the marker on the balance bar out of the red, or you hit the dirt.</li>
+      <li><strong>Read the bull:</strong> before every move the bull gives a tell. Its head drops before it dives forward and its back end gathers before it kicks. The arrow above the bull shows the tell. Tougher bulls sometimes fake you out.</li>
+      <li><strong>Spur for points:</strong> when "SPUR!" flashes, click, tap or press <kbd>Space</kbd>. Good spurring raises your rider score.</li>
+      <li><strong>Scoring:</strong> make it to 8 seconds and two judges each score you (up to 25) and the bull (up to 25), for up to 100 points. Fall off early and there is no score.</li>
+      <li><strong>Keyboard:</strong> <kbd>←</kbd> <kbd>→</kbd> or <kbd>A</kbd> <kbd>D</kbd> shift your weight.</li>
+    </ol>
+  </section>
+</main>
+
+<footer>Built by Crosby Cameron with HTML, CSS and JavaScript, iterated with an AI assistant. <a href="scratch.html">Back to the scratch page</a></footer>
+
+<script>
+(() => {
+  'use strict';
+
+  // ---------- Setup ----------
+  const W = 900, H = 520, GROUND = 430;
+  const canvas = document.getElementById('game');
+  const ctx = canvas.getContext('2d');
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = W * dpr; canvas.height = H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const $ = id => document.getElementById(id);
+
+  // Three bulls, named after Wyoming places. Higher rank = stronger moves, shorter tells, more fakes.
+  const BULLS = [
+    { id: 'medicine', name: 'Medicine Bow', rank: 1, force: 4.5, tell: 0.55, fake: 0.00, base: 19, color: '#5B3A24', note: 'A good first draw' },
+    { id: 'laramie',  name: 'Laramie Peak', rank: 2, force: 6.5, tell: 0.42, fake: 0.10, base: 21, color: '#2F2A28', note: 'Spins into your hand' },
+    { id: 'snowy',    name: 'Snowy Range',  rank: 3, force: 8.5, tell: 0.32, fake: 0.20, base: 23, color: '#8C8279', note: 'Rank. Only the best cover him' }
+  ];
+  let bull = BULLS[0];
+
+  // Physics: rider lean is an unstable balance (like a broom on your hand).
+  const G = 1.8, DAMP = 2.6, PUSH = 11.0, RIDE_TIME = 8;
+
+  // ---------- Saved stats ----------
+  const KEY = 'eight-seconds-stats';
+  function loadStats() {
+    try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && typeof s.rides === 'number') return s; } catch (e) {}
+    return { rides: 0, qualified: 0, best: 0, bestBull: '' };
+  }
+  function saveStats() { try { localStorage.setItem(KEY, JSON.stringify(stats)); } catch (e) {} }
+  let stats = loadStats();
+
+  // ---------- Sound (Web Audio, no files needed) ----------
+  let audio = null, muted = false;
+  function ac() {
+    if (muted) return null;
+    try {
+      if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)();
+      if (audio.state === 'suspended') audio.resume();
+    } catch (e) { audio = null; }
+    return audio;
+  }
+  function noise(a, sec) {
+    const b = a.createBuffer(1, Math.floor(a.sampleRate * sec), a.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    return b;
+  }
+  function tone(freq, type, start, dur, vol, endFreq) {
+    const a = ac(); if (!a) return;
+    const t = a.currentTime + start, o = a.createOscillator(), g = a.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq, t);
+    if (endFreq) o.frequency.exponentialRampToValueAtTime(endFreq, t + dur);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + dur + 0.05);
+  }
+  function crowd(vol, dur) {
+    const a = ac(); if (!a) return;
+    const t = a.currentTime, s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+    s.buffer = noise(a, dur); f.type = 'bandpass'; f.frequency.value = 900; f.Q.value = 0.6;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.2); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    s.connect(f); f.connect(g); g.connect(a.destination); s.start(t);
+  }
+  const sGate = () => { tone(180, 'square', 0, 0.12, 0.25, 90); tone(120, 'square', 0.05, 0.2, 0.2, 60); crowd(0.25, 1.4); };
+  const sThud = () => { tone(110, 'sine', 0, 0.3, 0.6, 40); crowd(0.12, 1.0); };
+  const sHorn = () => { tone(220, 'sawtooth', 0, 0.9, 0.18); tone(277, 'sawtooth', 0, 0.9, 0.12); };
+  const sSpur = () => tone(1400, 'triangle', 0, 0.08, 0.15, 2200);
+  const sCheer = () => crowd(0.4, 2.2);
+
+  // ---------- Background (drawn once) ----------
+  const bg = document.createElement('canvas');
+  bg.width = W * dpr; bg.height = H * dpr;
+  (function drawBackground() {
+    const b = bg.getContext('2d'); b.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const sky = b.createLinearGradient(0, 0, 0, 210);
+    sky.addColorStop(0, '#6FA8DC'); sky.addColorStop(1, '#BFD9EE');
+    b.fillStyle = sky; b.fillRect(0, 0, W, 210);
+    // distant mountains (Snowy Range style silhouette)
+    b.fillStyle = '#7E8FA6';
+    b.beginPath(); b.moveTo(0, 150);
+    [[80,110],[150,135],[230,90],[300,128],[380,100],[460,140],[540,95],[620,125],[700,85],[790,130],[900,105],[900,170],[0,170]].forEach(p => b.lineTo(p[0], p[1]));
+    b.fill();
+    b.fillStyle = '#FFFFFF';
+    [[230,90],[540,95],[700,85]].forEach(([x,y]) => { b.beginPath(); b.moveTo(x, y); b.lineTo(x - 14, y + 12); b.lineTo(x + 14, y + 12); b.fill(); });
+    // grandstand with crowd
+    b.fillStyle = '#5A3A20'; b.fillRect(0, 160, W, 70);
+    let seed = 11; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+    const shirts = ['#F2B84B', '#FFFFFF', '#B23A2B', '#2F5D8A', '#E9E0D0', '#7A8B4F', '#C47A3A'];
+    for (let row = 0; row < 5; row++) for (let x = 6; x < W; x += 10) {
+      b.fillStyle = shirts[Math.floor(rnd() * shirts.length)];
+      b.globalAlpha = 0.6 + rnd() * 0.4;
+      b.beginPath(); b.arc(x + rnd() * 4, 170 + row * 12, 3.6, 0, Math.PI * 2); b.fill();
+    }
+    b.globalAlpha = 1;
+    b.fillStyle = '#B5651D'; b.fillRect(0, 228, W, 24);
+    b.fillStyle = '#FFF4DF'; b.font = 'bold 15px Georgia, serif'; b.textAlign = 'center';
+    for (let x = 150; x < W; x += 300) b.fillText("DADDY OF 'EM ALL", x, 245);
+    // arena dirt
+    const dirt = b.createLinearGradient(0, 252, 0, H);
+    dirt.addColorStop(0, '#B98C55'); dirt.addColorStop(1, '#D2A86E');
+    b.fillStyle = dirt; b.fillRect(0, 252, W, H - 252);
+    b.fillStyle = 'rgba(90,58,32,0.18)';
+    for (let i = 0; i < 260; i++) { b.beginPath(); b.ellipse(rnd() * W, 260 + rnd() * 260, 2 + rnd() * 5, 1 + rnd() * 2, 0, 0, Math.PI * 2); b.fill(); }
+    // fence
+    b.strokeStyle = '#8A5A30'; b.lineWidth = 6;
+    for (let y of [262, 284]) { b.beginPath(); b.moveTo(0, y); b.lineTo(W, y); b.stroke(); }
+    b.lineWidth = 8; for (let x = 20; x < W; x += 110) { b.beginPath(); b.moveTo(x, 254); b.lineTo(x, 300); b.stroke(); }
+    // bucking chute on the left
+    b.fillStyle = '#6E4524'; b.fillRect(20, 250, 120, 180);
+    b.strokeStyle = '#4A2C16'; b.lineWidth = 6;
+    for (let y = 270; y < 430; y += 30) { b.beginPath(); b.moveTo(20, y); b.lineTo(140, y); b.stroke(); }
+    b.fillStyle = '#FFF4DF'; b.font = 'bold 18px Georgia, serif'; b.fillText('CHUTE 9', 80, 300);
+  })();
+
+  // ---------- Game state ----------
+  let state = 'menu';               // menu | countdown | ride | thrown | done
+  let t = 0, countdown = 0;
+  let lean = 0, leanV = 0;          // rider lean: -1 (back) .. +1 (forward); |lean| > 1 means thrown
+  let force = 0, forceTarget = 0;   // bull's push on the rider
+  let nextMove = 0, moveDir = 1, pending = null, tellDir = 0, tellTimer = 0;
+  let input = 0, pointerTarget = null, keyDir = 0;
+  let spurWindow = 0, spurs = 0, spurFlash = 0;
+  let leanSum = 0, leanSamples = 0;
+  let bullAnim = 0, pitch = 0, hop = 0;
+  let riderFly = null;              // thrown animation
+  let last = performance.now();
+
+  function renderBoard() {
+    $('bullOut').textContent = state === 'menu' ? '–' : bull.name;
+    $('bestOut').textContent = stats.best ? stats.best.toFixed(1) : '–';
+    $('qualOut').textContent = stats.qualified;
+  }
+  const setStatus = s => $('status').textContent = s;
+
+  function statsHtml() {
+    const pct = stats.rides ? Math.round(stats.qualified / stats.rides * 100) : 0;
+    return `<div><b>${stats.rides}</b>rides</div><div><b>${stats.qualified}</b>qualified (${pct}%)</div>` +
+           `<div><b>${stats.best ? stats.best.toFixed(1) : '–'}</b>best score${stats.bestBull ? ' (' + stats.bestBull + ')' : ''}</div>`;
+  }
+
+  function buildMenu() {
+    const box = $('bullChoices'); box.innerHTML = '';
+    BULLS.forEach(b => {
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'bull';
+      btn.setAttribute('aria-pressed', String(b === bull));
+      btn.innerHTML = `<strong>${b.name}</strong><span class="rank">${'★'.repeat(b.rank)}${'☆'.repeat(3 - b.rank)}</span><small>${b.note}</small>`;
+      btn.addEventListener('click', () => {
+        bull = b; box.querySelectorAll('.bull').forEach(x => x.setAttribute('aria-pressed', 'false'));
+        btn.setAttribute('aria-pressed', 'true');
+      });
+      box.appendChild(btn);
+    });
+    $('menuStats').innerHTML = statsHtml();
+  }
+
+  function startRide() {
+    ac();
+    $('menu').hidden = true; $('result').hidden = true;
+    state = 'countdown'; countdown = 1.2;
+    t = 0; lean = 0; leanV = 0; force = 0; forceTarget = 0; nextMove = 0.7; moveDir = Math.random() < 0.5 ? 1 : -1;
+    pending = null; tellDir = 0; tellTimer = 0; spurWindow = 0; spurs = 0; spurFlash = 0;
+    leanSum = 0; leanSamples = 0; riderFly = null; pointerTarget = null; keyDir = 0; input = 0;
+    renderBoard(); setStatus(`${bull.name} is in the chute. Get ready…`);
+  }
+
+  function finishRide(qualified) {
+    state = 'done';
+    stats.rides++;
+    let html = '', title, text;
+    if (qualified) {
+      const control = Math.max(0, 1 - leanSum / Math.max(1, leanSamples));
+      const riderPts = Math.min(25, 16.5 + 5.5 * control + Math.min(3, spurs * 0.6));
+      const bullPts = Math.min(25, bull.base + Math.random() * 2);
+      const total = Math.round(2 * (riderPts + bullPts) * 2) / 2;   // rodeo scores move in half points
+      stats.qualified++;
+      if (total > stats.best) { stats.best = total; stats.bestBull = bull.name; }
+      title = total >= 90 ? 'What a ride! 🤠' : 'Qualified ride!';
+      text = `You covered ${bull.name} for 8 seconds and marked ${total.toFixed(1)} points.`;
+      html = `<div>Rider (2 judges)<b>${(riderPts * 2).toFixed(1)}</b></div><div>Bull (2 judges)<b>${(bullPts * 2).toFixed(1)}</b></div>` +
+             `<div>Spurs landed<b>${spurs}</b></div><div>Total<b>${total.toFixed(1)}</b></div>`;
+      sHorn(); setTimeout(sCheer, 300);
+      setStatus(`Qualified: ${total.toFixed(1)} points on ${bull.name}.`);
+    } else {
+      title = 'No time';
+      text = `${bull.name} threw you at ${t.toFixed(2)} seconds. You need 8 to get a score.`;
+      html = `<div>Time<b>${t.toFixed(2)}s</b></div><div>Spurs landed<b>${spurs}</b></div>`;
+      setStatus(`Bucked off at ${t.toFixed(2)} seconds.`);
+    }
+    saveStats(); renderBoard();
+    $('resultTitle').textContent = title; $('resultText').textContent = text;
+    $('scorecard').innerHTML = html; $('resultStats').innerHTML = statsHtml();
+    setTimeout(() => { $('result').hidden = false; $('againBtn').focus(); }, qualified ? 900 : 1300);
+  }
+
+  // ---------- Input ----------
+  function canvasX(e) { const r = canvas.getBoundingClientRect(); return (e.clientX - r.left) * W / r.width; }
+  canvas.addEventListener('pointermove', e => { pointerTarget = canvasX(e); });
+  canvas.addEventListener('pointerdown', e => { e.preventDefault(); pointerTarget = canvasX(e); trySpur(); });
+  canvas.addEventListener('pointerleave', () => { pointerTarget = null; });
+  document.addEventListener('keydown', e => {
+    if (state !== 'ride' && state !== 'countdown') return;
+    if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') { keyDir = -1; e.preventDefault(); }
+    if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') { keyDir = 1; e.preventDefault(); }
+    if (e.key === ' ') { e.preventDefault(); trySpur(); }
+  });
+  document.addEventListener('keyup', e => {
+    if (['ArrowLeft', 'a', 'A'].includes(e.key) && keyDir < 0) keyDir = 0;
+    if (['ArrowRight', 'd', 'D'].includes(e.key) && keyDir > 0) keyDir = 0;
+  });
+  function trySpur() {
+    if (state !== 'ride') return;
+    if (spurWindow > 0) { spurs++; spurWindow = 0; spurFlash = 0.5; sSpur(); }
+  }
+
+  $('startBtn').addEventListener('click', startRide);
+  $('againBtn').addEventListener('click', startRide);
+  $('menuBtn').addEventListener('click', () => { $('result').hidden = true; $('menu').hidden = false; state = 'menu'; buildMenu(); renderBoard(); setStatus('Pick a bull to ride.'); });
+  $('muteBtn').addEventListener('click', () => {
+    muted = !muted; $('muteBtn').textContent = muted ? '🔇 Sound off' : '🔊 Sound on';
+    $('muteBtn').setAttribute('aria-pressed', String(muted));
+  });
+
+  // ---------- Update ----------
+  function update(dt) {
+    bullAnim += dt;
+    if (state === 'countdown') {
+      countdown -= dt;
+      if (countdown <= 0) { state = 'ride'; sGate(); setStatus('Out of the chute! Stay balanced and watch for the tell.'); }
+      return;
+    }
+    if (state === 'ride') {
+      t += dt;
+      // Schedule the bull's next move, with a tell before it lands
+      if (t >= nextMove) {
+        moveDir = Math.random() < 0.35 ? moveDir : -moveDir;
+        const strength = moveDir * bull.force * (0.75 + Math.random() * 0.4);
+        tellDir = Math.random() < bull.fake ? -moveDir : moveDir;   // tougher bulls sometimes fake you
+        tellTimer = bull.tell;
+        pending = { at: t + bull.tell, value: strength };
+        nextMove = t + 0.6 + Math.random() * 0.5;
+      }
+      if (pending && t >= pending.at) {
+        forceTarget = pending.value; pending = null;
+        if (forceTarget > 0) spurWindow = 0.4;    // a kick: perfect time to spur
+      }
+      tellTimer = Math.max(0, tellTimer - dt);
+      spurWindow = Math.max(0, spurWindow - dt);
+      spurFlash = Math.max(0, spurFlash - dt);
+      force += (forceTarget - force) * Math.min(1, dt * 8);
+
+      // Player input: pointer position (left = lean back, right = lean forward) or keys
+      let want = 0;
+      if (keyDir) want = keyDir;
+      else if (pointerTarget !== null) want = Math.max(-1, Math.min(1, (pointerTarget - W / 2) / 220));
+      input += (want - input) * Math.min(1, dt * 14);
+
+      const acc = G * lean + force - DAMP * leanV + PUSH * input;
+      leanV += acc * dt; lean += leanV * dt;
+      leanSum += Math.abs(lean) * dt * 60; leanSamples += dt * 60;
+
+      $('timeOut').textContent = Math.min(t, RIDE_TIME).toFixed(2);
+      if (Math.abs(lean) > 1) {
+        state = 'thrown'; sThud();
+        riderFly = { x: 0, y: 0, vx: (lean > 0 ? 1 : -1) * 260, vy: -320, rot: 0, t: 0 };
+        setTimeout(() => finishRide(false), 50);
+      } else if (t >= RIDE_TIME) {
+        finishRide(true);
+      }
+    }
+    if (state === 'thrown' || state === 'done') {
+      force *= 0.95;
+      if (riderFly && riderFly.t < 1.2) {
+        riderFly.t += dt; riderFly.vy += 900 * dt;
+        riderFly.x += riderFly.vx * dt; riderFly.y += riderFly.vy * dt; riderFly.rot += dt * 6 * Math.sign(riderFly.vx);
+        if (riderFly.y > 70) { riderFly.y = 70; riderFly.vy = 0; riderFly.vx *= 0.8; }
+      }
+    }
+    // Bull body motion follows the force: kicks tip the nose down, dives lift it
+    const active = state === 'ride' || state === 'thrown' || state === 'done';
+    pitch += ((active ? -force * 0.045 : 0) - pitch) * Math.min(1, dt * 10);
+    hop = active && state !== 'done' ? Math.abs(Math.sin(bullAnim * 7)) * 26 : 0;
+  }
+
+  // ---------- Drawing ----------
+  function drawBull(x, y) {
+    ctx.save();
+    ctx.translate(x, y - hop);
+    ctx.rotate(pitch);
+    const c = bull.color;
+    ctx.lineCap = 'round';
+    // legs (back legs gather when a kick is coming)
+    const gather = tellTimer > 0 && tellDir > 0 ? 10 : 0;
+    ctx.strokeStyle = c; ctx.lineWidth = 16;
+    ctx.beginPath();
+    ctx.moveTo(-70, 20); ctx.lineTo(-80 + gather, 75 - hop * 0.3);
+    ctx.moveTo(-40, 25); ctx.lineTo(-30 + gather, 78 - hop * 0.3);
+    ctx.moveTo(50, 25); ctx.lineTo(45, 78 - hop * 0.4);
+    ctx.moveTo(75, 20); ctx.lineTo(82, 75 - hop * 0.4);
+    ctx.stroke();
+    ctx.fillStyle = '#1B1210';
+    [[-80 + gather, 78], [-30 + gather, 81], [45, 81], [82, 78]].forEach(([hx, hy]) => { ctx.fillRect(hx - 9, hy - hop * 0.35 - 4, 18, 9); });
+    // body
+    ctx.fillStyle = c;
+    ctx.beginPath(); ctx.ellipse(0, 0, 105, 48, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(40, -30, 45, 30, -0.3, 0, Math.PI * 2); ctx.fill();   // hump
+    // flank strap
+    ctx.strokeStyle = '#C8A24A'; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.moveTo(-60, -40); ctx.lineTo(-55, 45); ctx.stroke();
+    // tail
+    ctx.strokeStyle = c; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.moveTo(-100, -10); ctx.quadraticCurveTo(-135, -30 - hop * 0.5, -128, 10); ctx.stroke();
+    // head drops before a dive (tell toward the back)
+    const drop = tellTimer > 0 && tellDir < 0 ? 22 : 0;
+    ctx.save(); ctx.translate(100, -5 + drop); ctx.rotate(drop ? 0.4 : 0);
+    ctx.fillStyle = c; ctx.beginPath(); ctx.ellipse(18, 8, 32, 24, 0.3, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#3A2A22'; ctx.beginPath(); ctx.ellipse(40, 20, 12, 10, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#EFE6D2'; ctx.lineWidth = 7;
+    ctx.beginPath(); ctx.moveTo(10, -10); ctx.quadraticCurveTo(25, -38, 45, -30); ctx.stroke();
+    ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(22, 0, 3.5, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+    ctx.restore();
+  }
+
+  function drawRider(x, y, angle) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(angle);
+    ctx.lineCap = 'round';
+    // legs straddling the bull
+    ctx.strokeStyle = '#2F4F7A'; ctx.lineWidth = 11;
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(14, 26); ctx.lineTo(4, 50); ctx.stroke();
+    ctx.fillStyle = '#5C3A1E'; ctx.fillRect(-2, 46, 18, 9);                         // boot
+    // torso (vest)
+    ctx.fillStyle = '#B23A2B'; ctx.beginPath();
+    ctx.roundRect ? ctx.roundRect(-12, -52, 24, 54, 7) : ctx.rect(-12, -52, 24, 54); ctx.fill();
+    // riding hand on the rope
+    ctx.strokeStyle = '#E3B88C'; ctx.lineWidth = 8;
+    ctx.beginPath(); ctx.moveTo(4, -40); ctx.lineTo(18, -10); ctx.stroke();
+    // free arm up in the air
+    const wave = Math.sin(bullAnim * 9) * 0.3;
+    ctx.beginPath(); ctx.moveTo(-4, -44); ctx.lineTo(-26, -70 + wave * 10); ctx.lineTo(-24, -96 + wave * 18); ctx.stroke();
+    // head + hat
+    ctx.fillStyle = '#E3B88C'; ctx.beginPath(); ctx.arc(0, -64, 11, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#6E4524';
+    ctx.beginPath(); ctx.ellipse(0, -72, 20, 5, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(0, -80, 11, 9, 0, Math.PI, 0); ctx.fill();
+    ctx.restore();
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.drawImage(bg, 0, 0, W, H);
+    const bx = state === 'countdown' || state === 'menu' ? 250 : 450, by = 350;
+
+    // shadow
+    ctx.fillStyle = 'rgba(0,0,0,0.22)';
+    ctx.beginPath(); ctx.ellipse(bx, GROUND, 120 - hop, 14, 0, 0, Math.PI * 2); ctx.fill();
+    drawBull(bx, by);
+
+    // rider sits on the bull's back and leans with the balance value
+    const backX = bx + Math.sin(pitch) * -10, backY = by - hop - 52;
+    if (!riderFly) drawRider(backX, backY, pitch + lean * 0.9);
+    else drawRider(backX + riderFly.x, backY + riderFly.y, riderFly.rot);
+
+    // The tell: an arrow above the bull pointing where you'll be thrown (lean the other way)
+    if (state === 'ride' && tellTimer > 0) {
+      const dir = tellDir;                       // +1 = kick throws you forward, -1 = dive throws you back
+      ctx.save(); ctx.translate(bx, 120);
+      ctx.fillStyle = 'rgba(23,13,6,0.85)'; ctx.fillRect(-175, -24, 350, 48);
+      ctx.fillStyle = '#F2B84B'; ctx.font = 'bold 16px Verdana'; ctx.textAlign = 'center';
+      ctx.fillText(dir > 0 ? 'KICK COMING ➜ lean BACK' : 'DIVE COMING ➜ lean FORWARD', 0, 6);
+      ctx.restore();
+    }
+    if (state === 'ride' && spurWindow > 0) {
+      ctx.fillStyle = '#FFF4DF'; ctx.font = 'bold 34px Georgia, serif'; ctx.textAlign = 'center';
+      ctx.fillText('SPUR!', bx + 160, 300);
+    }
+    if (spurFlash > 0) {
+      ctx.globalAlpha = Math.min(1, spurFlash * 2);
+      ctx.fillStyle = '#F2B84B'; ctx.font = 'bold 22px Verdana'; ctx.textAlign = 'center';
+      ctx.fillText('+ style points', bx + 160, 330); ctx.globalAlpha = 1;
+    }
+
+    // Balance meter
+    if (state === 'ride' || state === 'countdown') {
+      const mx = 250, my = 470, mw = 400, mh = 22;
+      ctx.fillStyle = 'rgba(23,13,6,0.85)'; ctx.fillRect(mx - 8, my - 26, mw + 16, mh + 36);
+      ctx.fillStyle = '#B23A2B'; ctx.fillRect(mx, my, mw, mh);
+      ctx.fillStyle = '#E9C46A'; ctx.fillRect(mx + mw * 0.15, my, mw * 0.7, mh);
+      ctx.fillStyle = '#2EAD5B'; ctx.fillRect(mx + mw * 0.32, my, mw * 0.36, mh);
+      const px = mx + mw * (0.5 + Math.max(-1, Math.min(1, lean)) * 0.5);
+      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(px - 4, my - 6, 8, mh + 12);
+      ctx.fillStyle = '#FFF4DF'; ctx.font = 'bold 12px Verdana'; ctx.textAlign = 'center';
+      ctx.fillText('◀ BACK          BALANCE          FORWARD ▶', mx + mw / 2, my - 10);
+      // ride clock
+      ctx.fillStyle = 'rgba(23,13,6,0.85)'; ctx.fillRect(760, 300, 120, 70);
+      ctx.fillStyle = t >= RIDE_TIME ? '#2EAD5B' : '#FFFFFF'; ctx.font = 'bold 34px Georgia, serif';
+      ctx.fillText(Math.min(t, RIDE_TIME).toFixed(1), 820, 345);
+      ctx.font = '12px Verdana'; ctx.fillStyle = '#CBB79A'; ctx.fillText('of 8.0 sec', 820, 362);
+    }
+    if (state === 'countdown') {
+      ctx.fillStyle = 'rgba(23,13,6,0.8)'; ctx.fillRect(300, 90, 300, 70);
+      ctx.fillStyle = '#F2B84B'; ctx.font = 'bold 32px Georgia, serif'; ctx.textAlign = 'center';
+      ctx.fillText(countdown > 0.6 ? 'Nod your head…' : 'OPEN THE GATE!', 450, 136);
+    }
+  }
+
+  function loop(now) {
+    const dt = Math.min(0.033, (now - last) / 1000); last = now;
+    update(dt); draw();
+    requestAnimationFrame(loop);
+  }
+
+  // Lets the page be tested automatically
+  window.__eight = { get state() { return state; }, get t() { return t; }, get lean() { return lean; }, get leanV() { return leanV; },
+                     get tell() { return tellTimer > 0 ? tellDir : 0; }, get force() { return force; } };
+
+  buildMenu(); renderBoard();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

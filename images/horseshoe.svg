@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" role="img" aria-labelledby="t">
+<title id="t">Horseshoe illustration</title>
+<rect width="300" height="300" rx="24" fill="#F3E7D3"/>
+<path d="M90,250 L90,150 A60,60 0 0,1 210,150 L210,250" fill="none" stroke="#6B6F76" stroke-width="44" stroke-linecap="butt"/>
+<path d="M90,250 L90,150 A60,60 0 0,1 210,150 L210,250" fill="none" stroke="#9AA0A8" stroke-width="30"/>
+<circle cx="90" cy="232" r="5" fill="#4A4E55"/><circle cx="90" cy="190" r="5" fill="#4A4E55"/><circle cx="98" cy="140" r="5" fill="#4A4E55"/><circle cx="122" cy="104" r="5" fill="#4A4E55"/><circle cx="202" cy="140" r="5" fill="#4A4E55"/><circle cx="178" cy="104" r="5" fill="#4A4E55"/><circle cx="210" cy="232" r="5" fill="#4A4E55"/><circle cx="210" cy="190" r="5" fill="#4A4E55"/><rect x="66" y="248" width="48" height="14" rx="4" fill="#6B6F76"/><rect x="186" y="248" width="48" height="14" rx="4" fill="#6B6F76"/>
+</svg>

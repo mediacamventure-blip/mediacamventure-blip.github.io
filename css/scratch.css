@@ -1,0 +1,343 @@
+/* =========================================================
+   scratch.css - my own stylesheet for scratch.html
+   Written from scratch (no Bootstrap). Crosby Cameron
+   ========================================================= */
+
+/* ---------- Element styles ---------- */
+
+body {
+  margin: 0;
+  padding-top: 64px;                 /* room for the fixed navbar */
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #1B2A41;                    /* dark navy text */
+  background-color: #EAF4FC;         /* custom light sky-blue background */
+}
+
+h1, h2, h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #1B2A41;
+  line-height: 1.25;
+}
+
+h2 {
+  font-size: 28px;
+  margin-top: 0;
+  padding-bottom: 8px;
+  border-bottom: 3px solid #74ACDF;  /* Argentine sky blue */
+}
+
+h3 {
+  font-size: 20px;
+  margin: 12px 0 6px 0;
+}
+
+a {
+  color: #1F5F99;
+  font-weight: bold;
+}
+
+a:hover {
+  color: #B8860B;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---------- DIV 1: fixed navigation bar ---------- */
+
+#navbar {
+  position: fixed;                   /* stays at the top while scrolling */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 64px;
+  z-index: 100;                      /* sits above all other content */
+  background-color: #1B2A41;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+#navbar .brand {
+  position: absolute;
+  top: 18px;
+  left: 24px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20px;
+  color: #FFFFFF;
+  text-decoration: none;
+}
+
+#navbar .nav-links {
+  position: absolute;
+  top: 0;
+  right: 16px;
+  margin: 0;
+  padding: 0;
+  list-style-type: none;
+}
+
+#navbar .nav-links li {
+  display: inline;                   /* list items flow side by side */
+}
+
+#navbar .nav-links a {
+  display: inline-block;
+  padding: 20px 12px;
+  font-size: 15px;
+  color: #FFFFFF;
+  text-decoration: none;
+}
+
+#navbar .nav-links a:hover {
+  color: #F6B40E;                    /* sun-of-May gold */
+}
+
+/* ---------- DIV 2: hero banner ---------- */
+
+#hero {
+  position: relative;                /* reference point for the absolutely positioned ball */
+  height: 320px;
+  overflow: hidden;
+  background-color: #74ACDF;
+  background-image: linear-gradient(180deg, #74ACDF 0%, #74ACDF 33%, #FFFFFF 33%, #FFFFFF 66%, #74ACDF 66%, #74ACDF 100%);
+  border-bottom: 6px solid #F6B40E;
+}
+
+#hero .hero-text {
+  position: absolute;
+  top: 40px;
+  left: 6%;
+  width: 60%;
+  z-index: 2;                        /* text panel above the ball */
+  padding: 20px 28px;
+  background-color: #FFFFFF;
+  border-left: 8px solid #F6B40E;
+  border-radius: 6px;
+}
+
+#hero h1 {
+  margin: 0 0 8px 0;
+  font-size: 36px;
+}
+
+#hero .tagline {
+  margin: 0 0 14px 0;
+  font-size: 18px;
+  color: #3A4A61;
+}
+
+#hero .hero-links {
+  margin: 0;
+}
+
+#hero-ball {
+  position: absolute;                /* placed precisely inside #hero */
+  top: 50px;
+  right: 8%;
+  width: 220px;
+  height: 220px;
+  z-index: 1;
+}
+
+/* ---------- DIV 3: main wrapper ---------- */
+
+#wrapper {
+  width: 90%;
+  max-width: 1000px;
+  margin: 32px auto;
+}
+
+/* Custom class used for every content block */
+.card {
+  margin-bottom: 28px;
+  padding: 24px 32px;
+  background-color: #FFFFFF;
+  border: 1px solid #C9DDF0;
+  border-top: 6px solid #74ACDF;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(27, 42, 65, 0.08);
+  scroll-margin-top: 80px;           /* anchors land below the fixed navbar */
+}
+
+.card::after {
+  content: "";
+  display: block;
+  clear: both;                       /* keep floated images inside the card */
+}
+
+.toc li {
+  margin-bottom: 4px;
+}
+
+/* ---------- DIV 4: floated fact box ---------- */
+
+#factbox {
+  float: right;                      /* text wraps around the fact box */
+  width: 280px;
+  margin: 0 0 16px 24px;
+  padding: 14px;
+  background-color: #F4F9FE;
+  border: 2px solid #74ACDF;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+#factbox img {
+  display: block;
+  border: 1px solid #C9DDF0;
+}
+
+#factbox ul {
+  padding-left: 18px;
+  margin: 0;
+}
+
+.float-left {
+  float: left;
+  margin: 4px 24px 12px 0;
+  border-radius: 6px;
+}
+
+.clear {
+  clear: both;
+}
+
+/* ---------- Lists ---------- */
+
+ol.titles > li,
+ol.steps > li {
+  margin-bottom: 12px;
+}
+
+ol.titles ul,
+ol.steps ul {
+  list-style-type: square;
+  color: #3A4A61;
+}
+
+ol.titles > li::marker,
+ol.steps > li::marker {
+  color: #1F5F99;
+  font-weight: bold;
+}
+
+/* ---------- Embeds ---------- */
+
+.video-frame {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%;               /* keeps a 16:9 shape */
+  margin-bottom: 12px;
+}
+
+.video-frame iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 6px;
+}
+
+.tableau-frame {
+  width: 100%;
+  height: 1300px;                    /* resized by a small script to fit the dashboard */
+  overflow: hidden;
+  border: 1px solid #C9DDF0;
+  border-radius: 6px;
+  background-color: #FFFFFF;
+}
+
+.note {
+  font-size: 14px;
+  color: #3A4A61;
+}
+
+/* ---------- Buttons ---------- */
+
+.button {
+  display: inline-block;
+  margin: 4px 8px 4px 0;
+  padding: 10px 18px;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  font-size: 15px;
+  color: #FFFFFF;
+  text-decoration: none;
+  background-color: #1F5F99;
+  border-radius: 6px;
+}
+
+.button:hover {
+  color: #1B2A41;
+  background-color: #F6B40E;
+}
+
+.button-light {
+  color: #1F5F99;
+  background-color: #FFFFFF;
+  border: 2px solid #1F5F99;
+}
+
+/* ---------- DIV 5: footer ---------- */
+
+#footer {
+  padding: 24px;
+  text-align: center;
+  color: #FFFFFF;
+  background-color: #1B2A41;
+}
+
+#footer p {
+  margin: 6px 0;
+}
+
+#footer a {
+  color: #F6B40E;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 820px) {
+  #navbar {
+    position: static;                /* let the menu wrap instead of covering content */
+    height: auto;
+    padding: 10px 0;
+  }
+  body {
+    padding-top: 0;
+  }
+  #navbar .brand,
+  #navbar .nav-links {
+    position: static;
+    display: block;
+    padding: 0 16px;
+  }
+  #navbar .nav-links a {
+    padding: 8px 8px;
+  }
+  #hero {
+    height: auto;
+    padding: 24px 16px;
+  }
+  #hero .hero-text {
+    position: static;
+    width: auto;
+  }
+  #hero-ball {
+    display: none;
+  }
+  #factbox,
+  .float-left {
+    float: none;
+    width: auto;
+    margin: 0 0 16px 0;
+  }
+  .card {
+    padding: 18px;
+  }
+}

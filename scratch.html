@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>¡Vamos Argentina! | My From-Scratch Page</title>
-  <meta name="description" content="A page about Argentine fútbol and the World Cup, built from a blank HTML file by Crosby Cameron.">
+  <title>The Daddy of 'em All | Wyoming Rodeo &amp; Cheyenne Frontier Days</title>
+  <meta name="description" content="A from-scratch page about Wyoming rodeo culture and Cheyenne Frontier Days by Crosby Cameron.">
   <!-- My own stylesheet, written from scratch (no Bootstrap on this page) -->
   <link rel="stylesheet" href="css/scratch.css">
   <link rel="icon" type="image/svg+xml" href="assets/img/profile.svg">
@@ -13,13 +13,14 @@
 
   <!-- DIV 1: fixed navigation bar -->
   <div id="navbar">
-    <a class="brand" href="#top" title="Back to the top of this page">⚽ ¡Vamos Argentina!</a>
+    <a class="brand" href="#top" title="Back to the top of this page">🤠 The Daddy of 'em All</a>
     <ul class="nav-links">
-      <li><a href="#story" title="Jump to why Argentina loves fútbol">Fútbol</a></li>
-      <li><a href="#history" title="Jump to World Cup history">History</a></li>
+      <li><a href="#story" title="Jump to why Wyoming loves rodeo">Wyoming</a></li>
+      <li><a href="#history" title="Jump to the history of Frontier Days">History</a></li>
+      <li><a href="#events" title="Jump to the rodeo events">Events</a></li>
       <li><a href="#video" title="Jump to the video">Video</a></li>
-      <li><a href="#data" title="Jump to the Tableau dashboard">Data</a></li>
-      <li><a href="penalty.html" title="Play my penalty shootout game">Web App</a></li>
+      <li><a href="#data" title="Jump to the Tableau map">Data</a></li>
+      <li><a href="rodeo.html" title="Play my bull riding game">Web App</a></li>
       <li><a href="index.html" title="Go to my professional résumé site">Résumé</a></li>
     </ul>
   </div>
@@ -27,14 +28,14 @@
   <!-- DIV 2: hero banner with an absolutely positioned image -->
   <div id="hero">
     <div class="hero-text">
-      <h1>Argentine Fútbol &amp; the World Cup</h1>
-      <p class="tagline">Why a whole country stops for ninety minutes.</p>
+      <h1>Wyoming Rodeo &amp; Cheyenne Frontier Days</h1>
+      <p class="tagline">The Cowboy State's official sport and the world's largest outdoor rodeo.</p>
       <p class="hero-links">
-        <a class="button" href="penalty.html" title="Play La Tanda de Penales">Play my penalty game</a>
+        <a class="button" href="rodeo.html" title="Play 8 Seconds">Play my bull riding game</a>
         <a class="button button-light" href="index.html" title="Visit my professional pages">See my résumé</a>
       </p>
     </div>
-    <img id="hero-ball" src="images/soccer-ball.svg" alt="Soccer ball illustration" width="220" height="220">
+    <img id="hero-hat" src="images/cowboy-hat.svg" alt="Cowboy hat illustration" width="300" height="177">
   </div>
 
   <!-- DIV 3: main page wrapper -->
@@ -44,112 +45,161 @@
     <div class="card" id="contents">
       <h2>On This Page</h2>
       <ul class="toc">
-        <li><a href="#story">Why Argentina lives for fútbol</a></li>
-        <li><a href="#history">Argentina's three World Cup titles</a></li>
-        <li><a href="#matchday">How to watch a match like an Argentine</a></li>
-        <li><a href="#video">Video: Buenos Aires celebrates</a></li>
-        <li><a href="#data">Interactive data: World Cup history in Tableau</a></li>
-        <li><a href="#app">My web app: La Tanda de Penales</a></li>
+        <li><a href="#story">Why Wyoming lives for rodeo</a></li>
+        <li><a href="#history">A short history of Cheyenne Frontier Days</a></li>
+        <li><a href="#events">The events at the Daddy of 'em All</a></li>
+        <li><a href="#local">How to do Frontier Days like a local</a></li>
+        <li><a href="#video">Video: the history of Frontier Days</a></li>
+        <li><a href="#data">Interactive data: a map of pro rodeos in Tableau</a></li>
+        <li><a href="#app">My web app: 8 Seconds</a></li>
       </ul>
     </div>
 
-    <!-- My story -->
+    <!-- Why Wyoming -->
     <div class="card" id="story">
       <!-- DIV 4: floated fact box -->
       <div id="factbox">
-        <img src="images/argentina-flag.svg" alt="Flag of Argentina with the Sun of May" width="260" height="162">
-        <h3>Quick Facts</h3>
+        <img src="images/horseshoe.svg" alt="Horseshoe illustration" width="140" height="140">
+        <h3>Frontier Days Quick Facts</h3>
         <ul>
-          <li><strong>World Cup titles:</strong> 1978, 1986, 2022</li>
-          <li><strong>Nickname:</strong> La Albiceleste (the white and sky blue)</li>
-          <li><strong>Famous rivals:</strong> Brazil, England, Uruguay</li>
-          <li><strong>Greatest players:</strong> Maradona and Messi</li>
+          <li><strong>First held:</strong> September 23, 1897</li>
+          <li><strong>Where:</strong> Frontier Park, Cheyenne, Wyoming</li>
+          <li><strong>Nickname:</strong> "The Daddy of 'em All"</li>
+          <li><strong>Crowd:</strong> about 300,000 visitors a year</li>
+          <li><strong>Prize money:</strong> over $1 million</li>
+          <li><strong>Next one:</strong> July 23 - August 1, 2027 (the 131st)</li>
         </ul>
       </div>
-      <h2>Why Argentina Lives for Fútbol</h2>
-      <p>In Argentina, fútbol is more than a sport. On match days streets go quiet, families gather around a TV with an asado on the grill, and when Argentina scores whole neighborhoods erupt with car horns and singing.</p>
-      <p>This page collects what makes Argentine fútbol special: its history, its traditions, and the data behind the world's biggest tournament.</p>
+      <h2>Why Wyoming Lives for Rodeo</h2>
+      <p>I spent most of my two-year mission in Wyoming. Rodeo there is more than a weekend event. It is the official state sport, the bucking horse and rider shows up on license plates and signs all over the state, and small towns run their own rodeos all summer long.</p>
+      <p>The biggest of them all is <strong>Cheyenne Frontier Days</strong> in the state capital. Every July, the city fills with rodeo fans, country music, parades and Western celebration for ten days.</p>
+      <p>This page collects what makes it special: its history, its events, the data behind professional rodeo, and a game I built about the toughest event of all, bull riding.</p>
       <p class="clear"><a href="#top" title="Back to the top">↑ Back to top</a></p>
     </div>
 
     <!-- History: ordered list with nested unordered lists -->
     <div class="card" id="history">
-      <h2>Argentina's Three World Cup Titles</h2>
-      <p>Argentina has lifted the trophy three times. Here they are in order, with the moments every Argentine can recite:</p>
-      <ol class="titles">
-        <li><strong>1978, at home in Argentina</strong>
+      <h2>A Short History of Cheyenne Frontier Days</h2>
+      <p>Frontier Days has been held every year since 1897. Here are some of the milestones in order:</p>
+      <ol class="timeline">
+        <li><strong>1897: The first Frontier Days</strong>
           <ul>
-            <li>Beat the Netherlands 3-1 after extra time in the final in Buenos Aires.</li>
-            <li>Mario Kempes was the tournament's top scorer.</li>
-            <li>Argentina won 5 matches, the most of any team that year (see the dashboard below).</li>
+            <li>Held as a one-day event on September 23, 1897, to give Cheyenne's economy a boost.</li>
+            <li>After a few years of cold snaps, the celebration moved to July, where it still is today.</li>
           </ul>
         </li>
-        <li><strong>1986, in Mexico</strong>
+        <li><strong>1898: The Indian Village begins</strong>
           <ul>
-            <li>Diego Maradona scored both the "Hand of God" goal and the "Goal of the Century" against England in the quarterfinal.</li>
-            <li>Beat West Germany 3-2 in the final.</li>
+            <li>Native Americans were first invited to take part the year after the first event, and they have been part of it ever since.</li>
           </ul>
         </li>
-        <li><strong>2022, in Qatar</strong>
+        <li><strong>1952: The free pancake breakfast</strong>
           <ul>
-            <li>The final against France finished 3-3 after extra time.</li>
-            <li>Argentina won the penalty shootout 4-2, and Lionel Messi finally lifted the trophy.</li>
-            <li>Many fans call it the greatest final ever played.</li>
+            <li>The Frontier Days committee started serving free pancake breakfasts, which are still a crowd favorite.</li>
+          </ul>
+        </li>
+        <li><strong>2003: Rodeo becomes the state sport</strong>
+          <ul>
+            <li>The Wyoming Legislature officially named rodeo the state sport of Wyoming.</li>
+          </ul>
+        </li>
+        <li><strong>2026: The 130th celebration</strong>
+          <ul>
+            <li>More than 2,600 volunteers helped put on the event.</li>
+            <li>It has been named the PRCA's Large Outdoor Rodeo of the Year more than a dozen times.</li>
           </ul>
         </li>
       </ol>
       <p><a href="#top" title="Back to the top">↑ Back to top</a></p>
     </div>
 
-    <!-- Matchday: another ordered list with nested unordered lists -->
-    <div class="card" id="matchday">
-      <h2>How to Watch a Match Like an Argentine</h2>
+    <!-- Events -->
+    <div class="card" id="events">
+      <h2>The Events at the Daddy of 'em All</h2>
+      <p>Professional rodeo events grew out of real ranch work. They fall into two groups:</p>
+      <ul class="event-list">
+        <li><strong>Rough stock events</strong> (ride for 8 seconds, then get scored)
+          <ol>
+            <li>Bareback riding</li>
+            <li>Saddle bronc riding</li>
+            <li>Bull riding</li>
+          </ol>
+        </li>
+        <li><strong>Timed events</strong> (fastest time wins)
+          <ol>
+            <li>Tie-down roping</li>
+            <li>Team roping</li>
+            <li>Steer wrestling</li>
+            <li>Steer roping</li>
+            <li>Barrel racing</li>
+          </ol>
+        </li>
+      </ul>
+      <div class="figure-row">
+        <figure>
+          <img src="images/barrel-pattern.svg" alt="Diagram of the cloverleaf barrel racing pattern around three barrels" width="400" height="260">
+          <figcaption>Barrel racers run a cloverleaf around three barrels. Knocking one over adds a time penalty.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/rodeo-scoring.svg" alt="How a rough stock ride is scored: two judges each give up to 25 points for the rider and 25 for the animal" width="400" height="225">
+          <figcaption>In rough stock, two judges score both the rider and the animal, for up to 100 points.</figcaption>
+        </figure>
+      </div>
+      <p><a href="#top" title="Back to the top">↑ Back to top</a></p>
+    </div>
+
+    <!-- Local tips: ordered list with nested unordered lists -->
+    <div class="card" id="local">
+      <h2>How to Do Frontier Days Like a Local</h2>
       <ol class="steps">
-        <li>Start the asado early
+        <li>Start the day at a free pancake breakfast
           <ul>
-            <li>Light the charcoal at least an hour before kickoff.</li>
-            <li>Chorizo and morcilla come first, the beef comes later.</li>
+            <li>Get there early. The lines move fast, but they are long.</li>
           </ul>
         </li>
-        <li>Pass the mate
+        <li>Catch a parade downtown
           <ul>
-            <li>One gourd is shared around the circle.</li>
-            <li>Never stir the bombilla (the metal straw).</li>
+            <li>Look for the historic horse-drawn carriages and wagons.</li>
           </ul>
         </li>
-        <li>Wear the albiceleste jersey, and do not change anything if the team is winning.</li>
-        <li>Sing for the full ninety minutes, especially during a penalty shootout.</li>
+        <li>Spend the afternoon at the rodeo
+          <ul>
+            <li>Bring a hat and sunscreen. The arena is outdoors and July in Cheyenne is hot.</li>
+            <li>Stay for the bull riding. It is usually the last event of the day.</li>
+          </ul>
+        </li>
+        <li>Visit the Indian Village and the Old West Museum.</li>
+        <li>End the night at a Frontier Nights concert.</li>
       </ol>
       <p><a href="#top" title="Back to the top">↑ Back to top</a></p>
     </div>
 
     <!-- Embedded YouTube video -->
     <div class="card" id="video">
-      <h2>Video: Buenos Aires Celebrates</h2>
-      <p>After the 2022 final, huge crowds filled the streets of Buenos Aires. This drone footage from The Guardian shows the crowd around the Obelisco and gives a feel for what a World Cup means in Argentina.</p>
+      <h2>Video: The History of Frontier Days</h2>
+      <p>Visit Cheyenne tells the story of how a one-day event in 1897 grew into the world's largest outdoor rodeo and Western celebration.</p>
       <div class="video-frame">
-        <iframe src="https://www.youtube.com/embed/bBmVVQnocjc" title="Drone captures sea of fans celebrating in Buenos Aires after Argentina's World Cup win" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <iframe src="https://www.youtube.com/embed/dHTE6f3rOAk" title="The History of Cheyenne Frontier Days" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </div>
       <p><a href="#top" title="Back to the top">↑ Back to top</a></p>
     </div>
 
-    <!-- Live, interactive Tableau dashboard -->
+    <!-- Live, interactive Tableau map -->
     <div class="card" id="data">
-      <h2>Interactive Data: World Cup History</h2>
-      <p>This live Tableau Public dashboard by Serena Purslow looks at attendance, hosting and winning from 1930 to 2018. Hover over the bars, points and treemap boxes to see the numbers. Notice Argentina leading the 1978 treemap with 5 wins.</p>
+      <h2>Interactive Data: A Map of Pro Rodeos</h2>
+      <p>This live Tableau Public map by Kyle Martin plots hundreds of PRCA rodeos across the United States and Canada. Each dot is colored by when it happens in the rodeo season. Drag the date slider to watch the season move across the map, and hover over a dot to see the rodeo's name and city. Look for Cheyenne in the southeast corner of Wyoming.</p>
       <div class="tableau-frame">
-        <div class="tableauPlaceholder" id="vizWorldCup" style="position: relative">
-          <noscript><a href="https://public.tableau.com/app/profile/serena.purslow/viz/DSPresentationW3-FIFAWorldcups/Dashboard"><img alt="FIFA World Cup dashboard" src="https://public.tableau.com/static/images/DS/DSPresentationW3-FIFAWorldcups/Dashboard/1_rss.png" style="border: none"></a></noscript>
+        <div class="tableauPlaceholder" id="vizRodeoMap" style="position: relative">
+          <noscript><a href="https://public.tableau.com/app/profile/kmartin07/viz/PRCARodeoMap/Sheet1"><img alt="PRCA Rodeo Map" src="https://public.tableau.com/static/images/PR/PRCARodeoMap/Sheet1/1_rss.png" style="border: none"></a></noscript>
           <object class="tableauViz" style="display:none;">
             <param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F">
             <param name="embed_code_version" value="3">
             <param name="site_root" value="">
-            <param name="name" value="DSPresentationW3-FIFAWorldcups&#47;Dashboard">
+            <param name="name" value="PRCARodeoMap&#47;Sheet1">
             <param name="tabs" value="no">
             <param name="toolbar" value="yes">
-            <param name="static_image" value="https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;DS&#47;DSPresentationW3-FIFAWorldcups&#47;Dashboard&#47;1.png">
             <param name="animate_transition" value="yes">
-            <param name="display_static_image" value="yes">
+            <param name="display_static_image" value="no">
             <param name="display_spinner" value="yes">
             <param name="display_overlay" value="yes">
             <param name="display_count" value="yes">
@@ -158,37 +208,25 @@
         </div>
       </div>
       <script>
-        var divElement = document.getElementById('vizWorldCup');
+        var divElement = document.getElementById('vizRodeoMap');
         var vizElement = divElement.getElementsByTagName('object')[0];
-        vizElement.style.width = '1400px';
-        vizElement.style.height = '1827px';
+        vizElement.style.width = '100%';
+        vizElement.style.height = (divElement.offsetWidth > 700 ? 650 : 480) + 'px';
         var scriptElement = document.createElement('script');
         scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
         vizElement.parentNode.insertBefore(scriptElement, vizElement);
-
-        // Shrink the 1400px-wide dashboard to fit the card so nobody has to scroll sideways
-        function fitTableau() {
-          var frame = document.querySelector('.tableau-frame');
-          var scale = Math.min(1, frame.clientWidth / 1400);
-          divElement.style.transformOrigin = 'top left';
-          divElement.style.transform = 'scale(' + scale + ')';
-          divElement.style.width = '1400px';
-          frame.style.height = Math.ceil(1827 * scale) + 'px';
-        }
-        fitTableau();
-        window.addEventListener('resize', fitTableau);
       </script>
-      <p class="note">Want it bigger? <a href="https://public.tableau.com/app/profile/serena.purslow/viz/DSPresentationW3-FIFAWorldcups/Dashboard" title="Open the dashboard on Tableau Public">Open it on Tableau Public</a>.</p>
+      <p class="note">Want it bigger? <a href="https://public.tableau.com/app/profile/kmartin07/viz/PRCARodeoMap/Sheet1" title="Open the map on Tableau Public">Open it on Tableau Public</a>.</p>
       <p><a href="#top" title="Back to the top">↑ Back to top</a></p>
     </div>
 
     <!-- Link to the web app -->
     <div class="card" id="app">
-      <h2>My Web App: La Tanda de Penales</h2>
-      <img class="float-left" src="images/penalty-area.svg" alt="Diagram of a soccer penalty area showing the penalty spot 11 meters from goal" width="320" height="184">
-      <p>Penalty shootouts decided Argentina's 2022 final, so I built my own. <strong>La Tanda de Penales</strong> is a one-page JavaScript game where you take five penalties and face five, with real shootout rules and sudden death.</p>
-      <p>Aim with your mouse or finger, stop the power meter in the green zone, then guess which way to dive when the computer shoots.</p>
-      <p><a class="button" href="penalty.html" title="Play La Tanda de Penales">Play La Tanda de Penales →</a></p>
+      <h2>My Web App: 8 Seconds</h2>
+      <img class="float-left" src="images/rodeo-scoring.svg" alt="Bull riding scoring card" width="300" height="169">
+      <p>Bull riding is the event everyone waits for at Frontier Days, so I built a game about it. In <strong>8 Seconds</strong> you pick one of three bulls named after Wyoming places and try to stay on until the horn.</p>
+      <p>Shift your weight with your mouse or finger, read each bull's tell before it kicks or dives, and spur at the right moment for style points. Make it to 8 seconds and the judges score you out of 100, just like a real rodeo.</p>
+      <p><a class="button" href="rodeo.html" title="Play 8 Seconds">Play 8 Seconds →</a></p>
       <p class="clear"><a href="#top" title="Back to the top">↑ Back to top</a></p>
     </div>
 
@@ -200,7 +238,7 @@
     <p>
       <a href="index.html" title="My résumé">Résumé</a> ·
       <a href="projects.html" title="My projects">Projects</a> ·
-      <a href="penalty.html" title="My web app">Web App</a> ·
+      <a href="rodeo.html" title="My web app">Web App</a> ·
       <a href="#top" title="Back to the top">Back to top</a>
     </p>
   </div>

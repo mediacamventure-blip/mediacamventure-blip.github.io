@@ -1,0 +1,48 @@
+/* Overrides for the Start Bootstrap Resume theme (loaded after styles.css so these win the cascade) */
+
+/* Keep the profile image crisp on the sidebar */
+.img-profile {
+  background-color: #f3e3dc;
+}
+
+/* Links inside subheadings keep the subheading look but show they are clickable */
+.resume-section .subheading a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: #bd5d38;
+  text-underline-offset: 4px;
+}
+
+.resume-section .subheading a:hover {
+  color: #bd5d38;
+}
+
+/* Bullet points under each job */
+.resume-section ul:not(.fa-ul):not(.list-inline):not(.navbar-nav) li {
+  margin-bottom: 0.35rem;
+}
+
+/* Project cards on projects.html */
+.project-card {
+  border: 1px solid #dee2e6;
+  border-top: 4px solid #bd5d38;
+  border-radius: 0.5rem;
+  height: 100%;
+}
+
+.project-card .card-img-top {
+  height: 180px;
+  object-fit: cover;
+  background-color: #f8f9fa;
+}
+
+.project-card .badge {
+  background-color: #f3e3dc;
+  color: #7a3a22;
+  font-weight: 600;
+}
+
+/* White text on the rust-colored buttons for better contrast */
+.btn-primary, .btn-primary:hover, .btn-primary:focus {
+  color: #ffffff;
+}

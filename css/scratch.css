@@ -1,6 +1,7 @@
 /* =========================================================
    scratch.css - my own stylesheet for scratch.html
    Written from scratch (no Bootstrap). Crosby Cameron
+   Theme: Wyoming rodeo and Cheyenne Frontier Days
    ========================================================= */
 
 /* ---------- Element styles ---------- */
@@ -11,13 +12,13 @@ body {
   font-family: Verdana, Geneva, Tahoma, sans-serif;
   font-size: 16px;
   line-height: 1.6;
-  color: #1B2A41;                    /* dark navy text */
-  background-color: #EAF4FC;         /* custom light sky-blue background */
+  color: #2B1A0E;                    /* dark leather brown text */
+  background-color: #F4ECDD;         /* custom parchment background */
 }
 
 h1, h2, h3 {
   font-family: Georgia, "Times New Roman", serif;
-  color: #1B2A41;
+  color: #2B1A0E;
   line-height: 1.25;
 }
 
@@ -25,7 +26,7 @@ h2 {
   font-size: 28px;
   margin-top: 0;
   padding-bottom: 8px;
-  border-bottom: 3px solid #74ACDF;  /* Argentine sky blue */
+  border-bottom: 3px solid #B5651D;  /* rust */
 }
 
 h3 {
@@ -34,12 +35,12 @@ h3 {
 }
 
 a {
-  color: #1F5F99;
+  color: #8A3B12;
   font-weight: bold;
 }
 
 a:hover {
-  color: #B8860B;
+  color: #B5651D;
   text-decoration: none;
 }
 
@@ -57,8 +58,9 @@ img {
   width: 100%;
   height: 64px;
   z-index: 100;                      /* sits above all other content */
-  background-color: #1B2A41;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  background-color: #2B1A0E;
+  border-bottom: 3px solid #B5651D;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
 #navbar .brand {
@@ -67,7 +69,7 @@ img {
   left: 24px;
   font-family: Georgia, "Times New Roman", serif;
   font-size: 20px;
-  color: #FFFFFF;
+  color: #F7EFE2;
   text-decoration: none;
 }
 
@@ -86,60 +88,62 @@ img {
 
 #navbar .nav-links a {
   display: inline-block;
-  padding: 20px 12px;
+  padding: 20px 10px;
   font-size: 15px;
-  color: #FFFFFF;
+  color: #F7EFE2;
   text-decoration: none;
 }
 
 #navbar .nav-links a:hover {
-  color: #F6B40E;                    /* sun-of-May gold */
+  color: #F2B84B;                    /* saddle gold */
 }
 
 /* ---------- DIV 2: hero banner ---------- */
 
 #hero {
-  position: relative;                /* reference point for the absolutely positioned ball */
-  height: 320px;
+  position: relative;                /* reference point for the absolutely positioned hat */
+  height: 330px;
   overflow: hidden;
-  background-color: #74ACDF;
-  background-image: linear-gradient(180deg, #74ACDF 0%, #74ACDF 33%, #FFFFFF 33%, #FFFFFF 66%, #74ACDF 66%, #74ACDF 100%);
-  border-bottom: 6px solid #F6B40E;
+  background-color: #6FA8DC;
+  /* big Wyoming sky fading into the prairie */
+  background-image: linear-gradient(180deg, #6FA8DC 0%, #BFD9EE 55%, #D2A86E 55%, #B98C55 100%);
+  border-bottom: 6px solid #B5651D;
 }
 
 #hero .hero-text {
   position: absolute;
-  top: 40px;
+  top: 42px;
   left: 6%;
-  width: 60%;
-  z-index: 2;                        /* text panel above the ball */
+  width: 58%;
+  z-index: 2;                        /* text panel above the hat */
   padding: 20px 28px;
-  background-color: #FFFFFF;
-  border-left: 8px solid #F6B40E;
+  background-color: #FFFBF4;
+  border-left: 8px solid #B5651D;
   border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(43, 26, 14, 0.25);
 }
 
 #hero h1 {
   margin: 0 0 8px 0;
-  font-size: 36px;
+  font-size: 34px;
 }
 
 #hero .tagline {
   margin: 0 0 14px 0;
   font-size: 18px;
-  color: #3A4A61;
+  color: #5C3A1E;
 }
 
 #hero .hero-links {
   margin: 0;
 }
 
-#hero-ball {
+#hero-hat {
   position: absolute;                /* placed precisely inside #hero */
-  top: 50px;
-  right: 8%;
-  width: 220px;
-  height: 220px;
+  top: 70px;
+  right: 6%;
+  width: 300px;
+  height: 177px;
   z-index: 1;
 }
 
@@ -155,11 +159,11 @@ img {
 .card {
   margin-bottom: 28px;
   padding: 24px 32px;
-  background-color: #FFFFFF;
-  border: 1px solid #C9DDF0;
-  border-top: 6px solid #74ACDF;
+  background-color: #FFFBF4;
+  border: 1px solid #E2CBA6;
+  border-top: 6px solid #B5651D;
   border-radius: 8px;
-  box-shadow: 0 2px 6px rgba(27, 42, 65, 0.08);
+  box-shadow: 0 2px 6px rgba(43, 26, 14, 0.08);
   scroll-margin-top: 80px;           /* anchors land below the fixed navbar */
 }
 
@@ -177,23 +181,20 @@ img {
 
 #factbox {
   float: right;                      /* text wraps around the fact box */
-  width: 280px;
+  width: 290px;
   margin: 0 0 16px 24px;
   padding: 14px;
-  background-color: #F4F9FE;
-  border: 2px solid #74ACDF;
+  background-color: #F4ECDD;
+  border: 2px solid #B5651D;
   border-radius: 8px;
   font-size: 14px;
-}
-
-#factbox img {
-  display: block;
-  border: 1px solid #C9DDF0;
+  text-align: center;
 }
 
 #factbox ul {
   padding-left: 18px;
   margin: 0;
+  text-align: left;
 }
 
 .float-left {
@@ -208,21 +209,49 @@ img {
 
 /* ---------- Lists ---------- */
 
-ol.titles > li,
-ol.steps > li {
+ol.timeline > li,
+ol.steps > li,
+ul.event-list > li {
   margin-bottom: 12px;
 }
 
-ol.titles ul,
+ol.timeline ul,
 ol.steps ul {
   list-style-type: square;
-  color: #3A4A61;
+  color: #5C3A1E;
 }
 
-ol.titles > li::marker,
+ol.timeline > li::marker,
 ol.steps > li::marker {
-  color: #1F5F99;
+  color: #B5651D;
   font-weight: bold;
+}
+
+ul.event-list ol {
+  color: #5C3A1E;
+}
+
+/* ---------- Figures ---------- */
+
+.figure-row {
+  overflow: hidden;                  /* contains the two floated figures */
+  margin-top: 16px;
+}
+
+.figure-row figure {
+  float: left;
+  width: 48%;
+  margin: 0 4% 12px 0;
+}
+
+.figure-row figure:last-child {
+  margin-right: 0;
+}
+
+figcaption {
+  font-size: 14px;
+  color: #5C3A1E;
+  margin-top: 6px;
 }
 
 /* ---------- Embeds ---------- */
@@ -246,16 +275,15 @@ ol.steps > li::marker {
 
 .tableau-frame {
   width: 100%;
-  height: 1300px;                    /* resized by a small script to fit the dashboard */
-  overflow: hidden;
-  border: 1px solid #C9DDF0;
+  border: 1px solid #E2CBA6;
   border-radius: 6px;
   background-color: #FFFFFF;
+  overflow: hidden;
 }
 
 .note {
   font-size: 14px;
-  color: #3A4A61;
+  color: #5C3A1E;
 }
 
 /* ---------- Buttons ---------- */
@@ -268,19 +296,19 @@ ol.steps > li::marker {
   font-size: 15px;
   color: #FFFFFF;
   text-decoration: none;
-  background-color: #1F5F99;
+  background-color: #8A3B12;
   border-radius: 6px;
 }
 
 .button:hover {
-  color: #1B2A41;
-  background-color: #F6B40E;
+  color: #2B1A0E;
+  background-color: #F2B84B;
 }
 
 .button-light {
-  color: #1F5F99;
+  color: #8A3B12;
   background-color: #FFFFFF;
-  border: 2px solid #1F5F99;
+  border: 2px solid #8A3B12;
 }
 
 /* ---------- DIV 5: footer ---------- */
@@ -288,8 +316,8 @@ ol.steps > li::marker {
 #footer {
   padding: 24px;
   text-align: center;
-  color: #FFFFFF;
-  background-color: #1B2A41;
+  color: #F7EFE2;
+  background-color: #2B1A0E;
 }
 
 #footer p {
@@ -297,12 +325,12 @@ ol.steps > li::marker {
 }
 
 #footer a {
-  color: #F6B40E;
+  color: #F2B84B;
 }
 
 /* ---------- Small screens ---------- */
 
-@media (max-width: 820px) {
+@media (max-width: 900px) {
   #navbar {
     position: static;                /* let the menu wrap instead of covering content */
     height: auto;
@@ -328,11 +356,12 @@ ol.steps > li::marker {
     position: static;
     width: auto;
   }
-  #hero-ball {
+  #hero-hat {
     display: none;
   }
   #factbox,
-  .float-left {
+  .float-left,
+  .figure-row figure {
     float: none;
     width: auto;
     margin: 0 0 16px 0;

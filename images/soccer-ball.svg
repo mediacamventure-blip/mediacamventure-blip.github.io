@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 440" width="440" height="440" role="img" aria-labelledby="t">
+<title id="t">Soccer ball illustration</title>
+<defs><clipPath id="b"><circle cx="220" cy="220" r="200"/></clipPath>
+<radialGradient id="g" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9e2ec"/></radialGradient></defs>
+<circle cx="220" cy="220" r="200" fill="url(#g)"/>
+<g clip-path="url(#b)">
+<polygon points="220.0,162.0 275.2,202.1 254.1,266.9 185.9,266.9 164.8,202.1" fill="#1B2A41"/>
+<polygon points="284.7,131.0 263.6,66.2 318.7,26.1 373.9,66.2 352.8,131.0" fill="#1B2A41"/><polygon points="324.6,254.0 379.8,213.9 434.9,254.0 413.9,318.8 345.7,318.8" fill="#1B2A41"/><polygon points="220.0,330.0 275.2,370.1 254.1,434.9 185.9,434.9 164.8,370.1" fill="#1B2A41"/><polygon points="115.4,254.0 94.3,318.8 26.1,318.8 5.1,254.0 60.2,213.9" fill="#1B2A41"/><polygon points="155.3,131.0 87.2,131.0 66.1,66.2 121.3,26.1 176.4,66.2" fill="#1B2A41"/>
+<g stroke="#1B2A41" stroke-width="5" stroke-linecap="round"><line x1="220.0" y1="162.0" x2="220.0" y2="102.0"/><line x1="220.0" y1="102.0" x2="263.6" y2="66.2"/><line x1="220.0" y1="102.0" x2="176.4" y2="66.2"/><line x1="275.2" y1="202.1" x2="332.2" y2="183.5"/><line x1="332.2" y1="183.5" x2="379.8" y2="213.9"/><line x1="332.2" y1="183.5" x2="352.8" y2="131.0"/><line x1="254.1" y1="266.9" x2="289.4" y2="315.5"/><line x1="289.4" y1="315.5" x2="275.2" y2="370.1"/><line x1="289.4" y1="315.5" x2="345.7" y2="318.8"/><line x1="185.9" y1="266.9" x2="150.6" y2="315.5"/><line x1="150.6" y1="315.5" x2="94.3" y2="318.8"/><line x1="150.6" y1="315.5" x2="164.8" y2="370.1"/><line x1="164.8" y1="202.1" x2="107.8" y2="183.5"/><line x1="107.8" y1="183.5" x2="87.2" y2="131.0"/><line x1="107.8" y1="183.5" x2="60.2" y2="213.9"/></g>
+</g>
+<circle cx="220" cy="220" r="200" fill="none" stroke="#1B2A41" stroke-width="8"/>
+</svg>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>¡Vamos Argentina! | My From-Scratch Page</title>
+  <meta name="description" content="A page about Argentine fútbol and the World Cup, built from a blank HTML file by Crosby Cameron.">
+  <!-- My own stylesheet, written from scratch (no Bootstrap on this page) -->
+  <link rel="stylesheet" href="css/scratch.css">
+  <link rel="icon" type="image/svg+xml" href="assets/img/profile.svg">
+</head>
+<body id="top">
+
+  <!-- DIV 1: fixed navigation bar -->
+  <div id="navbar">
+    <a class="brand" href="#top" title="Back to the top of this page">⚽ ¡Vamos Argentina!</a>
+    <ul class="nav-links">
+      <li><a href="#story" title="Jump to why Argentina loves fútbol">Fútbol</a></li>
+      <li><a href="#history" title="Jump to World Cup history">History</a></li>
+      <li><a href="#video" title="Jump to the video">Video</a></li>
+      <li><a href="#data" title="Jump to the Tableau dashboard">Data</a></li>
+      <li><a href="penalty.html" title="Play my penalty shootout game">Web App</a></li>
+      <li><a href="index.html" title="Go to my professional résumé site">Résumé</a></li>
+    </ul>
+  </div>
+
+  <!-- DIV 2: hero banner with an absolutely positioned image -->
+  <div id="hero">
+    <div class="hero-text">
+      <h1>Argentine Fútbol &amp; the World Cup</h1>
+      <p class="tagline">Why a whole country stops for ninety minutes.</p>
+      <p class="hero-links">
+        <a class="button" href="penalty.html" title="Play La Tanda de Penales">Play my penalty game</a>
+        <a class="button button-light" href="index.html" title="Visit my professional pages">See my résumé</a>
+      </p>
+    </div>
+    <img id="hero-ball" src="images/soccer-ball.svg" alt="Soccer ball illustration" width="220" height="220">
+  </div>
+
+  <!-- DIV 3: main page wrapper -->
+  <div id="wrapper">
+
+    <!-- Table of contents with on-page anchors -->
+    <div class="card" id="contents">
+      <h2>On This Page</h2>
+      <ul class="toc">
+        <li><a href="#story">Why Argentina lives for fútbol</a></li>
+        <li><a href="#history">Argentina's three World Cup titles</a></li>
+        <li><a href="#matchday">How to watch a match like an Argentine</a></li>
+        <li><a href="#video">Video: Buenos Aires celebrates</a></li>
+        <li><a href="#data">Interactive data: World Cup history in Tableau</a></li>
+        <li><a href="#app">My web app: La Tanda de Penales</a></li>
+      </ul>
+    </div>
+
+    <!-- My story -->
+    <div class="card" id="story">
+      <!-- DIV 4: floated fact box -->
+      <div id="factbox">
+        <img src="images/argentina-flag.svg" alt="Flag of Argentina with the Sun of May" width="260" height="162">
+        <h3>Quick Facts</h3>
+        <ul>
+          <li><strong>World Cup titles:</strong> 1978, 1986, 2022</li>
+          <li><strong>Nickname:</strong> La Albiceleste (the white and sky blue)</li>
+          <li><strong>Famous rivals:</strong> Brazil, England, Uruguay</li>
+          <li><strong>Greatest players:</strong> Maradona and Messi</li>
+        </ul>
+      </div>
+      <h2>Why Argentina Lives for Fútbol</h2>
+      <p>In Argentina, fútbol is more than a sport. On match days streets go quiet, families gather around a TV with an asado on the grill, and when Argentina scores whole neighborhoods erupt with car horns and singing.</p>
+      <p>This page collects what makes Argentine fútbol special: its history, its traditions, and the data behind the world's biggest tournament.</p>
+      <p class="clear"><a href="#top" title="Back to the top">↑ Back to top</a></p>
+    </div>
+
+    <!-- History: ordered list with nested unordered lists -->
+    <div class="card" id="history">
+      <h2>Argentina's Three World Cup Titles</h2>
+      <p>Argentina has lifted the trophy three times. Here they are in order, with the moments every Argentine can recite:</p>
+      <ol class="titles">
+        <li><strong>1978, at home in Argentina</strong>
+          <ul>
+            <li>Beat the Netherlands 3-1 after extra time in the final in Buenos Aires.</li>
+            <li>Mario Kempes was the tournament's top scorer.</li>
+            <li>Argentina won 5 matches, the most of any team that year (see the dashboard below).</li>
+          </ul>
+        </li>
+        <li><strong>1986, in Mexico</strong>
+          <ul>
+            <li>Diego Maradona scored both the "Hand of God" goal and the "Goal of the Century" against England in the quarterfinal.</li>
+            <li>Beat West Germany 3-2 in the final.</li>
+          </ul>
+        </li>
+        <li><strong>2022, in Qatar</strong>
+          <ul>
+            <li>The final against France finished 3-3 after extra time.</li>
+            <li>Argentina won the penalty shootout 4-2, and Lionel Messi finally lifted the trophy.</li>
+            <li>Many fans call it the greatest final ever played.</li>
+          </ul>
+        </li>
+      </ol>
+      <p><a href="#top" title="Back to the top">↑ Back to top</a></p>
+    </div>
+
+    <!-- Matchday: another ordered list with nested unordered lists -->
+    <div class="card" id="matchday">
+      <h2>How to Watch a Match Like an Argentine</h2>
+      <ol class="steps">
+        <li>Start the asado early
+          <ul>
+            <li>Light the charcoal at least an hour before kickoff.</li>
+            <li>Chorizo and morcilla come first, the beef comes later.</li>
+          </ul>
+        </li>
+        <li>Pass the mate
+          <ul>
+            <li>One gourd is shared around the circle.</li>
+            <li>Never stir the bombilla (the metal straw).</li>
+          </ul>
+        </li>
+        <li>Wear the albiceleste jersey, and do not change anything if the team is winning.</li>
+        <li>Sing for the full ninety minutes, especially during a penalty shootout.</li>
+      </ol>
+      <p><a href="#top" title="Back to the top">↑ Back to top</a></p>
+    </div>
+
+    <!-- Embedded YouTube video -->
+    <div class="card" id="video">
+      <h2>Video: Buenos Aires Celebrates</h2>
+      <p>After the 2022 final, huge crowds filled the streets of Buenos Aires. This drone footage from The Guardian shows the crowd around the Obelisco and gives a feel for what a World Cup means in Argentina.</p>
+      <div class="video-frame">
+        <iframe src="https://www.youtube.com/embed/bBmVVQnocjc" title="Drone captures sea of fans celebrating in Buenos Aires after Argentina's World Cup win" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <p><a href="#top" title="Back to the top">↑ Back to top</a></p>
+    </div>
+
+    <!-- Live, interactive Tableau dashboard -->
+    <div class="card" id="data">
+      <h2>Interactive Data: World Cup History</h2>
+      <p>This live Tableau Public dashboard by Serena Purslow looks at attendance, hosting and winning from 1930 to 2018. Hover over the bars, points and treemap boxes to see the numbers. Notice Argentina leading the 1978 treemap with 5 wins.</p>
+      <div class="tableau-frame">
+        <div class="tableauPlaceholder" id="vizWorldCup" style="position: relative">
+          <noscript><a href="https://public.tableau.com/app/profile/serena.purslow/viz/DSPresentationW3-FIFAWorldcups/Dashboard"><img alt="FIFA World Cup dashboard" src="https://public.tableau.com/static/images/DS/DSPresentationW3-FIFAWorldcups/Dashboard/1_rss.png" style="border: none"></a></noscript>
+          <object class="tableauViz" style="display:none;">
+            <param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F">
+            <param name="embed_code_version" value="3">
+            <param name="site_root" value="">
+            <param name="name" value="DSPresentationW3-FIFAWorldcups&#47;Dashboard">
+            <param name="tabs" value="no">
+            <param name="toolbar" value="yes">
+            <param name="static_image" value="https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;DS&#47;DSPresentationW3-FIFAWorldcups&#47;Dashboard&#47;1.png">
+            <param name="animate_transition" value="yes">
+            <param name="display_static_image" value="yes">
+            <param name="display_spinner" value="yes">
+            <param name="display_overlay" value="yes">
+            <param name="display_count" value="yes">
+            <param name="language" value="en-US">
+          </object>
+        </div>
+      </div>
+      <script>
+        var divElement = document.getElementById('vizWorldCup');
+        var vizElement = divElement.getElementsByTagName('object')[0];
+        vizElement.style.width = '1400px';
+        vizElement.style.height = '1827px';
+        var scriptElement = document.createElement('script');
+        scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+        vizElement.parentNode.insertBefore(scriptElement, vizElement);
+
+        // Shrink the 1400px-wide dashboard to fit the card so nobody has to scroll sideways
+        function fitTableau() {
+          var frame = document.querySelector('.tableau-frame');
+          var scale = Math.min(1, frame.clientWidth / 1400);
+          divElement.style.transformOrigin = 'top left';
+          divElement.style.transform = 'scale(' + scale + ')';
+          divElement.style.width = '1400px';
+          frame.style.height = Math.ceil(1827 * scale) + 'px';
+        }
+        fitTableau();
+        window.addEventListener('resize', fitTableau);
+      </script>
+      <p class="note">Want it bigger? <a href="https://public.tableau.com/app/profile/serena.purslow/viz/DSPresentationW3-FIFAWorldcups/Dashboard" title="Open the dashboard on Tableau Public">Open it on Tableau Public</a>.</p>
+      <p><a href="#top" title="Back to the top">↑ Back to top</a></p>
+    </div>
+
+    <!-- Link to the web app -->
+    <div class="card" id="app">
+      <h2>My Web App: La Tanda de Penales</h2>
+      <img class="float-left" src="images/penalty-area.svg" alt="Diagram of a soccer penalty area showing the penalty spot 11 meters from goal" width="320" height="184">
+      <p>Penalty shootouts decided Argentina's 2022 final, so I built my own. <strong>La Tanda de Penales</strong> is a one-page JavaScript game where you take five penalties and face five, with real shootout rules and sudden death.</p>
+      <p>Aim with your mouse or finger, stop the power meter in the green zone, then guess which way to dive when the computer shoots.</p>
+      <p><a class="button" href="penalty.html" title="Play La Tanda de Penales">Play La Tanda de Penales →</a></p>
+      <p class="clear"><a href="#top" title="Back to the top">↑ Back to top</a></p>
+    </div>
+
+  </div>
+
+  <!-- DIV 5: footer with navigation back to the professional pages -->
+  <div id="footer">
+    <p>A from-scratch page by Crosby Cameron.</p>
+    <p>
+      <a href="index.html" title="My résumé">Résumé</a> ·
+      <a href="projects.html" title="My projects">Projects</a> ·
+      <a href="penalty.html" title="My web app">Web App</a> ·
+      <a href="#top" title="Back to the top">Back to top</a>
+    </p>
+  </div>
+
+</body>
+</html>

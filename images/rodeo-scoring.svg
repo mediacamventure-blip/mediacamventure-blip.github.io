@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-labelledby="t">
+<title id="t">How a rough stock ride is scored: two judges each give up to 25 points for the rider and 25 for the animal, for up to 100 points</title>
+<rect width="640" height="360" fill="#2B1A0E"/>
+<rect x="16" y="16" width="608" height="328" rx="14" fill="#F3E7D3"/>
+<g font-family="Georgia, serif" fill="#2B1A0E"><text x="320" y="66" text-anchor="middle" font-size="30" font-weight="bold">8 SECONDS = A QUALIFIED RIDE</text></g>
+<g font-family="Verdana, sans-serif" font-size="20" fill="#2B1A0E">
+<rect x="50" y="96" width="250" height="150" rx="10" fill="#E2CBA6"/><rect x="340" y="96" width="250" height="150" rx="10" fill="#E2CBA6"/>
+<text x="175" y="130" text-anchor="middle" font-weight="bold">JUDGE 1</text><text x="465" y="130" text-anchor="middle" font-weight="bold">JUDGE 2</text>
+<text x="175" y="175" text-anchor="middle">Rider: up to 25</text><text x="175" y="210" text-anchor="middle">Animal: up to 25</text>
+<text x="465" y="175" text-anchor="middle">Rider: up to 25</text><text x="465" y="210" text-anchor="middle">Animal: up to 25</text>
+<text x="320" y="296" text-anchor="middle" font-weight="bold" font-size="26" fill="#9A3B1E">TOTAL: up to 100 points</text>
+</g>
+</svg>
